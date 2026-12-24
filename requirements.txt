@@ -1,0 +1,3 @@
+git+https://github.com/MiokoTech/miorom
+PIL
+click
