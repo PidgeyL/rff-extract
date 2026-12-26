@@ -41,7 +41,7 @@ def is_rff(iso):
         data  = inspect_iso(iso)
         title = data['game_title']
         g_id  = data['game_id']
-        return (title == GAME_TITLE) and (g_id in GAME_IDS.keys())
+        return (title in GAME_TITLE) and (g_id in GAME_IDS.keys())
     except:
         return False
 

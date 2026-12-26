@@ -33,13 +33,12 @@ def models(iso, location, no_textures=False):
     total_models = 0
     _carve_textures = False
     for i, (info, data) in enumerate(extract_entries(iso)):
-        category = info.category.value
         if _carve_textures:
             if info.type == ObjectType.TEXTURE:
                 for index, texture in enumerate(carve_textures(data)):
                     if not texture.name:
                         texture.name = f"{Path(info.name).stem}_{index:0>3})"
-                    file_location = Path(location) / category / Path(info.name).parent.name
+                    file_location = Path(location) / info.category.value / info.content
                     file_location.mkdir(parents=True, exist_ok=True)
                     texture.save_image(file_location / texture.name)
             _carve_textures = False
@@ -50,7 +49,7 @@ def models(iso, location, no_textures=False):
         for index, model in enumerate(models):
             if not model.name:
                 model.name = f"{Path(info.name).stem}_{index:0>3})"
-            file_location = Path(location) / category / Path(info.name).parent.name
+            file_location = Path(location) / info.category.value / info.content
             file_location.mkdir(parents=True, exist_ok=True)
             model.save_model(file_location / model.name)
         total_models += len(models)
