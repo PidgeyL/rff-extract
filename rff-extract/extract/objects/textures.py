@@ -111,11 +111,15 @@ class Item():
             "data": texture,
         }
 
-    def save_image(self, filename):
+    def extract_image(self):
         data = self.extract_texture()
+        img  = decode_gx_cmpr(data['data'], data['width'], data['height'])
+        return img
+
+    def save_image(self, filename):
         file = Path(filename).with_suffix(".png")
         try:
-            img  = decode_gx_cmpr(data['data'], data['width'], data['height'])
+            img = self.extract_image()
         except:
             print(f"WARNING: Failed to extract image ({self.name})")
         try:
@@ -123,6 +127,14 @@ class Item():
             img.save(file)
         except:
             print(f"WARNING: Invalid image ({self.name})")
+
+    def is_valid(self):
+        try:
+            img = self.extract_image()
+            img.verify()
+            return True
+        except Exception as e:
+            return False
 
 
 def carve_textures(data):
